@@ -1,0 +1,18 @@
+STATIC CODE ANALYSIS (DSL + Lark)
+
+[PASS ] Order.calculate_tax        parameter_type (tax_rate: FLOAT) -> Parameter 'tax_rate' bertipe FLOAT, sesuai.
+[PASS ] Order.calculate_tax        return_type (FLOAT)              -> Return type FLOAT, sesuai.
+[FAIL ] Order.calculate_tax        call_argument (#1: FLOAT)        -> baris 52: argumen ke-1 bertipe STR, diharapkan FLOAT
+[PASS ] Order.apply_discount       parameter_type (percentage: FLOAT) -> Parameter 'percentage' bertipe FLOAT, sesuai.
+[PASS ] Order.apply_discount       return_type (FLOAT)              -> Return type FLOAT, sesuai.
+[PASS ] Order.apply_discount       call_argument (#1: FLOAT)        -> Semua pemanggilan (baris 48) argumen ke-1 sesuai FLOAT.
+[PASS ] Order.add_item             parameter_type (quantity: INT)   -> Parameter 'quantity' bertipe INT, sesuai.
+[PASS ] Order.add_item             call_argument (#2: INT)          -> Semua pemanggilan (baris 99, 100) argumen ke-2 sesuai INT.
+[PASS ] Product                    parameter_type (product_id: INT) -> Parameter 'product_id' bertipe INT, sesuai.
+[PASS ] Product                    parameter_type (name: STR)       -> Parameter 'name' bertipe STR, sesuai.
+[PASS ] Product                    parameter_type (price: FLOAT)    -> Parameter 'price' bertipe FLOAT, sesuai.
+[FAIL ] Product                    call_argument (#3: FLOAT)        -> baris 94: argumen ke-3 bertipe INT, diharapkan FLOAT (KETAT: INT != FLOAT); baris 95: argumen ke-3 bertipe INT, diharapkan FLOAT (KETAT: INT != FLOAT)
+[PASS ] OrderService.process_order parameter_type (discount: FLOAT) -> Parameter 'discount' bertipe FLOAT, sesuai.
+[FAIL ] OrderService.process_order call_argument (#2: FLOAT)        -> baris 102: argumen ke-2 bertipe INT, diharapkan FLOAT (KETAT: INT != FLOAT)
+
+Final result: 11/14 rules passed

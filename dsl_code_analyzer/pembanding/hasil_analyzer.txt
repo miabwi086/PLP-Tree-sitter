@@ -1,0 +1,23 @@
+=== TAHAP 1: TABEL SIMBOL CLASS & FUNGSI DARI CST ===
+- Class Product | Atribut: {product_id:int, name:str, price:float}
+- Class Order | Atribut: {customer:str, items:list, total:float}
+- Class OrderService | Atribut: {orders:list}
+
+=== TAHAP 2: PEMERIKSAAN SCOPE VARIABEL ===
+[SCOPE ERROR] Baris 73 (OrderService.generate_report): Variabel 'order_status' tidak terdefinisi di scope lokal, class, maupun global.
+
+=== TAHAP 3: PEMERIKSAAN ATRIBUT OBJEK ===
+[ATTRIBUTE ERROR] Baris 58 (OrderService.find_order): Objek 'order' bertipe 'Order' tidak memiliki atribut 'id' (tersedia: customer, items, total).
+[ATTRIBUTE ERROR] Baris 83 (calculate_bulk_price): Objek 'product' bertipe 'Product' tidak memiliki atribut 'quantity' (tersedia: product_id, name, price).
+
+=== TAHAP 4: PEMERIKSAAN TIPE DATA (ARGUMEN, OPERASI, RETURN) ===
+[TYPE ERROR - ARGUMEN] Baris 52 (OrderService.process_order): Pemanggilan 'order.calculate_tax("0.11")' mengirim tipe 'str' ke parameter 'tax_rate: float'.
+[TYPE ERROR - OPERASI BINER] Baris 88 (calculate_bulk_price): Operasi '"Total: " + total' menggabungkan tipe 'str' dan 'float' yang tidak kompatibel.
+[TYPE ERROR - RETURN] Baris 88 (calculate_bulk_price): Fungsi beranotasi return '-> float' tetapi mengembalikan ekspresi bertipe 'str' ("Total: " + total).
+
+=== CATATAN TIPE NUMERIK KETAT (int vs float) ===
+[NUMERIC NOTE] Baris 94 (main): Pemanggilan 'Product' mengirim literal int '7500000' ke parameter 'price: float'.
+[NUMERIC NOTE] Baris 95 (main): Pemanggilan 'Product' mengirim literal int '150000' ke parameter 'price: float'.
+[NUMERIC NOTE] Baris 102 (main): Pemanggilan 'OrderService.process_order' mengirim literal int '10' ke parameter 'discount: float'.
+
+Ringkasan: 6 error semantik ditemukan | 3 catatan literal int->float

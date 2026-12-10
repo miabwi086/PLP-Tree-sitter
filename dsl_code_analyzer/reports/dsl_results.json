@@ -1,0 +1,100 @@
+[
+  {
+    "function": "Order.calculate_tax",
+    "rule": "parameter_type",
+    "rule_label": "parameter_type (tax_rate: FLOAT)",
+    "status": "PASS",
+    "detail": "Parameter 'tax_rate' bertipe FLOAT, sesuai."
+  },
+  {
+    "function": "Order.calculate_tax",
+    "rule": "return_type",
+    "rule_label": "return_type (FLOAT)",
+    "status": "PASS",
+    "detail": "Return type FLOAT, sesuai."
+  },
+  {
+    "function": "Order.calculate_tax",
+    "rule": "call_argument",
+    "rule_label": "call_argument (#1: FLOAT)",
+    "status": "FAIL",
+    "detail": "baris 52: argumen ke-1 bertipe STR, diharapkan FLOAT"
+  },
+  {
+    "function": "Order.apply_discount",
+    "rule": "parameter_type",
+    "rule_label": "parameter_type (percentage: FLOAT)",
+    "status": "PASS",
+    "detail": "Parameter 'percentage' bertipe FLOAT, sesuai."
+  },
+  {
+    "function": "Order.apply_discount",
+    "rule": "return_type",
+    "rule_label": "return_type (FLOAT)",
+    "status": "PASS",
+    "detail": "Return type FLOAT, sesuai."
+  },
+  {
+    "function": "Order.apply_discount",
+    "rule": "call_argument",
+    "rule_label": "call_argument (#1: FLOAT)",
+    "status": "PASS",
+    "detail": "Semua pemanggilan (baris 48) argumen ke-1 sesuai FLOAT."
+  },
+  {
+    "function": "Order.add_item",
+    "rule": "parameter_type",
+    "rule_label": "parameter_type (quantity: INT)",
+    "status": "PASS",
+    "detail": "Parameter 'quantity' bertipe INT, sesuai."
+  },
+  {
+    "function": "Order.add_item",
+    "rule": "call_argument",
+    "rule_label": "call_argument (#2: INT)",
+    "status": "PASS",
+    "detail": "Semua pemanggilan (baris 99, 100) argumen ke-2 sesuai INT."
+  },
+  {
+    "function": "Product",
+    "rule": "parameter_type",
+    "rule_label": "parameter_type (product_id: INT)",
+    "status": "PASS",
+    "detail": "Parameter 'product_id' bertipe INT, sesuai."
+  },
+  {
+    "function": "Product",
+    "rule": "parameter_type",
+    "rule_label": "parameter_type (name: STR)",
+    "status": "PASS",
+    "detail": "Parameter 'name' bertipe STR, sesuai."
+  },
+  {
+    "function": "Product",
+    "rule": "parameter_type",
+    "rule_label": "parameter_type (price: FLOAT)",
+    "status": "PASS",
+    "detail": "Parameter 'price' bertipe FLOAT, sesuai."
+  },
+  {
+    "function": "Product",
+    "rule": "call_argument",
+    "rule_label": "call_argument (#3: FLOAT)",
+    "status": "FAIL",
+    "detail": "baris 94: argumen ke-3 bertipe INT, diharapkan FLOAT (KETAT: INT != FLOAT); baris 95: argumen ke-3 bertipe INT, diharapkan FLOAT (KETAT: INT != FLOAT)"
+  },
+  {
+    "function": "OrderService.process_order",
+    "rule": "parameter_type",
+    "rule_label": "parameter_type (discount: FLOAT)",
+    "status": "PASS",
+    "detail": "Parameter 'discount' bertipe FLOAT, sesuai."
+  },
+  {
+    "function": "OrderService.process_order",
+    "rule": "call_argument",
+    "rule_label": "call_argument (#2: FLOAT)",
+    "status": "FAIL",
+    "detail": "baris 102: argumen ke-2 bertipe INT, diharapkan FLOAT (KETAT: INT != FLOAT)"
+  }
+]

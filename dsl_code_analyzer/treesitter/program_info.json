@@ -1,0 +1,247 @@
+{
+  "functions": {
+    "Product.__init__": {
+      "params": {
+        "product_id": "INT",
+        "name": "STR",
+        "price": "FLOAT"
+      },
+      "param_order": [
+        "product_id",
+        "name",
+        "price"
+      ],
+      "return_type": null
+    },
+    "Order.__init__": {
+      "params": {
+        "customer": "STR"
+      },
+      "param_order": [
+        "customer"
+      ],
+      "return_type": null
+    },
+    "Order.add_item": {
+      "params": {
+        "product": "Product",
+        "quantity": "INT"
+      },
+      "param_order": [
+        "product",
+        "quantity"
+      ],
+      "return_type": null
+    },
+    "Order.apply_discount": {
+      "params": {
+        "percentage": "FLOAT"
+      },
+      "param_order": [
+        "percentage"
+      ],
+      "return_type": "FLOAT"
+    },
+    "Order.calculate_tax": {
+      "params": {
+        "tax_rate": "FLOAT"
+      },
+      "param_order": [
+        "tax_rate"
+      ],
+      "return_type": "FLOAT"
+    },
+    "OrderService.__init__": {
+      "params": {},
+      "param_order": [],
+      "return_type": null
+    },
+    "OrderService.create_order": {
+      "params": {
+        "customer": "STR"
+      },
+      "param_order": [
+        "customer"
+      ],
+      "return_type": "Order"
+    },
+    "OrderService.process_order": {
+      "params": {
+        "order": "Order",
+        "discount": "FLOAT"
+      },
+      "param_order": [
+        "order",
+        "discount"
+      ],
+      "return_type": null
+    },
+    "OrderService.find_order": {
+      "params": {
+        "order_id": "INT"
+      },
+      "param_order": [
+        "order_id"
+      ],
+      "return_type": null
+    },
+    "OrderService.generate_report": {
+      "params": {},
+      "param_order": [],
+      "return_type": null
+    },
+    "calculate_bulk_price": {
+      "params": {
+        "products": "LIST",
+        "discount": "FLOAT"
+      },
+      "param_order": [
+        "products",
+        "discount"
+      ],
+      "return_type": "FLOAT"
+    },
+    "main": {
+      "params": {},
+      "param_order": [],
+      "return_type": null
+    }
+  },
+  "classes": {
+    "Product": {
+      "attrs": {
+        "product_id": "INT",
+        "name": "STR",
+        "price": "FLOAT"
+      }
+    },
+    "Order": {
+      "attrs": {
+        "customer": "STR",
+        "items": null,
+        "total": "FLOAT"
+      }
+    },
+    "OrderService": {
+      "attrs": {
+        "orders": null
+      }
+    }
+  },
+  "calls": [
+    {
+      "line": 16,
+      "callee": "ValueError",
+      "arg_types": [
+        "STR"
+      ]
+    },
+    {
+      "line": 27,
+      "callee": "ValueError",
+      "arg_types": [
+        "STR"
+      ]
+    },
+    {
+      "line": 42,
+      "callee": "Order",
+      "arg_types": [
+        "STR"
+      ]
+    },
+    {
+      "line": 48,
+      "callee": "Order.apply_discount",
+      "arg_types": [
+        "FLOAT"
+      ]
+    },
+    {
+      "line": 52,
+      "callee": "Order.calculate_tax",
+      "arg_types": [
+        "STR"
+      ]
+    },
+    {
+      "line": 92,
+      "callee": "OrderService",
+      "arg_types": []
+    },
+    {
+      "line": 94,
+      "callee": "Product",
+      "arg_types": [
+        "INT",
+        "STR",
+        "INT"
+      ]
+    },
+    {
+      "line": 95,
+      "callee": "Product",
+      "arg_types": [
+        "INT",
+        "STR",
+        "INT"
+      ]
+    },
+    {
+      "line": 97,
+      "callee": "OrderService.create_order",
+      "arg_types": [
+        "STR"
+      ]
+    },
+    {
+      "line": 99,
+      "callee": "Order.add_item",
+      "arg_types": [
+        "Product",
+        "INT"
+      ]
+    },
+    {
+      "line": 100,
+      "callee": "Order.add_item",
+      "arg_types": [
+        "Product",
+        "INT"
+      ]
+    },
+    {
+      "line": 102,
+      "callee": "OrderService.process_order",
+      "arg_types": [
+        "Order",
+        "INT"
+      ]
+    },
+    {
+      "line": 104,
+      "callee": "print",
+      "arg_types": [
+        "STR",
+        null
+      ]
+    },
+    {
+      "line": 106,
+      "callee": "OrderService.generate_report",
+      "arg_types": []
+    },
+    {
+      "line": 107,
+      "callee": "print",
+      "arg_types": [
+        null
+      ]
+    },
+    {
+      "line": 111,
+      "callee": "main",
+      "arg_types": []
+    }
+  ]
+}

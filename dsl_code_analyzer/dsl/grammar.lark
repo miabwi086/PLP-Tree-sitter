@@ -1,0 +1,31 @@
+// Grammar EBNF untuk DSL "rules" (poin 4), mengikuti pola CHECK/REQUIRE/END
+// pada slide "Persiapan Pipeline Interpreter Lark", diperluas supaya bisa
+// mengecek tipe numerik int/float (bukan cuma jumlah parameter/operator).
+
+start: check_statement+
+
+check_statement: "CHECK" "FUNCTION" NAME requirement+ "END"
+
+requirement: param_type_rule
+           | return_type_rule
+           | call_arg_rule
+
+// REQUIRE PARAMETER TYPE <nama_parameter> <TYPE>
+param_type_rule: "REQUIRE" "PARAMETER" "TYPE" NAME TYPE
+
+// REQUIRE RETURN TYPE <TYPE>
+return_type_rule: "REQUIRE" "RETURN" "TYPE" TYPE
+
+// REQUIRE CALL ARGUMENT <posisi ke-k> TYPE <TYPE>
+// -> diperiksa pada SEMUA titik pemanggilan fungsi ini di source code
+call_arg_rule: "REQUIRE" "CALL" "ARGUMENT" NUMBER "TYPE" TYPE
+
+TYPE: "INT" | "FLOAT" | "STR"
+NAME: /[a-zA-Z_][a-zA-Z0-9_.]*/
+NUMBER: /[0-9]+/
+
+COMMENT: /\/\/[^\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
